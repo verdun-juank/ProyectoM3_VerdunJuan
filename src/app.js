@@ -43,7 +43,7 @@ function renderChat() {
 
                 <div class="dante-profile">
                     <img
-                        src="./img/avatar.jpg"
+                        src="./avatar.jpg"
                         alt="Dante"
                         class="dante-avatar"
                     >
