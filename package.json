@@ -1,0 +1,24 @@
+{
+  "name": "dante-chat",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+"scripts": {
+  "dev": "vite src --host 0.0.0.0",
+  "build": "vite build src --outDir ../dist",
+  "preview": "vite preview",
+  "test": "vitest",
+  "test:run": "vitest run"
+},
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "vite": "^8.3.8",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1"
+  }
+}

@@ -1,0 +1,339 @@
+
+/* ==============================
+   1. CONFIGURACIÓN GENERAL
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #101010;
+    --surface: #1b1b1b;
+    --surface-light: #292929;
+    --primary: #c62828;
+    --primary-hover: #e53935;
+    --text: #f5f5f5;
+    --text-muted: #aaaaaa;
+    --border: #333333;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ==============================
+   2. ENCABEZADO Y NAVEGACIÓN
+============================== */
+
+.header {
+    width: 100%;
+    min-height: 70px;
+    padding: 15px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background-color: #151515;
+    border-bottom: 2px solid var(--primary);
+}
+
+.logo {
+    color: var(--text);
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+.navigation {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.navigation a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.2s ease;
+}
+
+.navigation a:hover {
+    color: var(--primary-hover);
+}
+
+/* ==============================
+   3. CONTENIDO PRINCIPAL
+============================== */
+
+#app {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 25px 18px;
+    flex: 1;
+}
+
+/* ==============================
+   4. BOTONES GENERALES
+============================== */
+
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.button:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   5. VISTA HOME
+============================== */
+
+.home {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 22px;
+}
+
+.home h1 {
+    font-size: 2.2rem;
+}
+
+.home h1 span {
+    color: var(--primary);
+}
+
+.home p {
+    max-width: 600px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* ==============================
+   6. VISTA CHAT
+============================== */
+
+.chat {
+    width: 100%;
+    max-width: 750px;
+    height: 70vh;
+    min-height: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.chat-header {
+    padding: 16px;
+    background-color: #202020;
+    border-bottom: 1px solid var(--border);
+}
+
+.chat-header h2 {
+    font-size: 1.2rem;
+}
+
+.chat-header p {
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.messages {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 16px;
+    overflow-y: auto;
+}
+
+.message {
+    width: fit-content;
+    max-width: 85%;
+    padding: 12px;
+    border-radius: 10px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.user-message {
+    align-self: flex-end;
+    background-color: var(--primary);
+}
+
+.dante-message {
+    align-self: flex-start;
+    background-color: var(--surface-light);
+}
+
+.typing {
+    padding: 8px 16px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ==============================
+   7. FORMULARIO DEL CHAT
+============================== */
+
+.chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    background-color: #202020;
+    border-top: 1px solid var(--border);
+}
+
+.chat-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+}
+
+.chat-form input:focus {
+    border-color: var(--primary);
+}
+
+.chat-form button {
+    padding: 12px 16px;
+    background-color: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.chat-form button:hover {
+    background-color: var(--primary-hover);
+}
+
+/* ==============================
+   8. VISTA ABOUT
+============================== */
+
+.about {
+    max-width: 750px;
+    margin: 30px auto;
+    line-height: 1.8;
+}
+
+.about h1 {
+    margin-bottom: 20px;
+    color: var(--primary);
+}
+
+.about p {
+    margin-bottom: 15px;
+    color: var(--text-muted);
+}
+
+/* ==============================
+   9. PIE DE PÁGINA
+============================== */
+
+.footer {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    background-color: #151515;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+}
+
+/* ==============================
+   10. TABLETS - 768px
+============================== */
+
+@media (min-width: 768px) {
+
+    .header {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 18px 40px;
+    }
+
+    .logo {
+        font-size: 1.6rem;
+    }
+
+    .navigation a {
+        font-size: 1rem;
+    }
+
+    #app {
+        padding: 40px;
+    }
+
+    .home h1 {
+        font-size: 3rem;
+    }
+
+    .chat {
+        height: 75vh;
+    }
+
+}
+
+/* ==============================
+   11. DESKTOP - 1024px
+============================== */
+
+@media (min-width: 1024px) {
+
+    #app {
+        padding: 50px 30px;
+    }
+
+    .home h1 {
+        font-size: 3.5rem;
+    }
+
+    .chat {
+        height: 78vh;
+    }
+
+}
