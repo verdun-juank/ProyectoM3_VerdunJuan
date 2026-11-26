@@ -10,6 +10,10 @@ El proyecto está desarrollado como una Single Page Application (SPA), con una i
 
 En esta aplicación, Dante puede mantener conversaciones en español, responder preguntas e interactuar con el usuario manteniendo su personalidad característica.
 
+La verdad me sorprendio este proyecto integrador justo venia con ganas de hacer una pagina para uno de mis personajes favoritos me encanta la saga y en las capturas hago algunas preguntas sobre personaje y me sorpende su respuesta ya que tony redgrave era un alias que usaba antes y es correcto la verdad me encanto hacer este proyecto
+
+
+
 ## Tecnologías utilizadas
 
 - HTML5
@@ -34,7 +38,7 @@ Para ejecutar el proyecto localmente necesitas:
 1. Clonar el repositorio:
 
 ```bash
-git clone URL_DEL_REPOSITORIO
+git clone https://github.com/verdun-juank/ProyectoM3_VerdunJuan
 ```
 
 2. Entrar en la carpeta del proyecto:
@@ -100,13 +104,43 @@ npm test
 5. Realizar el despliegue.
 6. Comprobar que la aplicación y la comunicación con Gemini funcionen correctamente.
 
+
 ## Capturas de pantalla
 
-Las siguientes capturas muestran la aplicación funcionando:
+### Diseño actual
 
-- **Página de inicio:** `Documentación/capturas/inicio.png`
-- **Chat con Dante:** `Documentación/capturas/chat.png`
-- **Diseño responsive:** `Documentación/capturas/responsive.png`
+**Versión de escritorio**
+
+![Dante Chat - Desktop](docs/img6.png)
+
+**Versión tablet**
+
+![Dante Chat - Tablet](docs/t1.png)
+![Dante Chat - Tablet 2](docs/t2.png)
+
+**Versión móvil**
+
+![Dante Chat - Mobile](docs/m1.png)
+![Dante Chat - Mobile](docs/m2.png)
+
+### Chat funcionando
+
+![Conversación con Dante](docs/img3.png)
+
+### Evolución del diseño
+
+Cambie el diseño anterior por que me base en la pagina de un mod de devil may cry 3 crimson o intente hacer algo mas o menos parecido pero no me convecio y como elegi al dante del 5 me base mas en el diseño del menu del juego
+por si estas interesado en la pagina o el mod https://dmc3crimson.github.io/
+
+**Diseño anterior**
+![Diseño basado](docs/img0.png)
+![Diseño anterior 1](docs/img1.png)
+![Diseño anterior 2](docs/img2.png)
+
+**Diseño actualizado**
+![Diseño basado](docs/menu.png)
+![Diseño actualizado](docs/img4.png)
+![Diseño actualizado 2](docs/img5.png)
 
 ## Aplicación desplegada
 
@@ -127,6 +161,3 @@ Google Gemini AI se utiliza como motor de inteligencia artificial para generar l
 
 El código fue revisado, probado y adaptado durante el proceso de desarrollo.
 
-## Autor
-
-[Tu nombre]
