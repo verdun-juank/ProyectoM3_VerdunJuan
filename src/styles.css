@@ -42,20 +42,32 @@ body {
     align-items: center;
     justify-content: center;
     gap: 15px;
-    background-color: #151515;
-    border-bottom: 2px solid var(--primary);
+
+    background: linear-gradient(
+        135deg,
+        #172b3b,
+        #101820
+    );
+
+    border-bottom: 2px solid #287b9b;
+    box-shadow: 0 3px 15px rgba(0, 170, 220, 0.12);
 }
 
 .logo {
-    color: var(--text);
+    color: #f5f5f5;
     font-size: 1.4rem;
     font-weight: bold;
     text-decoration: none;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    transition: text-shadow 0.3s ease;
 }
 
 .logo span {
-    color: var(--primary);
+    color: #c62828;
+}
+
+.logo:hover {
+    text-shadow: 0 0 12px rgba(54, 185, 216, 0.5);
 }
 
 .navigation {
@@ -72,7 +84,8 @@ body {
 }
 
 .navigation a:hover {
-    color: var(--primary-hover);
+    color: #36B9D8;
+    text-shadow: 0 0 8px rgba(54, 185, 216, 0.5);
 }
 
 /* ==============================
@@ -123,20 +136,43 @@ body {
     justify-content: center;
     text-align: center;
     gap: 22px;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(35, 100, 140, 0.16),
+            transparent 65%
+        );
 }
 
 .home h1 {
-    font-size: 2.2rem;
+    font-size: 2.8rem;
+    letter-spacing: 3px;
+    text-shadow: 0 0 18px rgba(54, 185, 216, 0.25);
 }
 
 .home h1 span {
-    color: var(--primary);
+    color: #c62828;
 }
 
 .home p {
     max-width: 600px;
-    color: var(--text-muted);
-    line-height: 1.7;
+    color: #a9bdcc;
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+/* Botón principal */
+
+.home .button {
+    background: linear-gradient(135deg, #167da5, #105477);
+    border: 1px solid #36B9D8;
+    box-shadow: 0 0 15px rgba(54, 185, 216, 0.15);
+}
+
+.home .button:hover {
+    background: linear-gradient(135deg, #209bc5, #16749b);
+    box-shadow: 0 0 22px rgba(54, 185, 216, 0.35);
 }
 
 /* ==============================
@@ -159,8 +195,20 @@ body {
 
 .chat-header {
     padding: 16px;
-    background-color: #202020;
-    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #172b3b,
+        #101c29
+    );
+
+    border-bottom: 1px solid #287b9b;
+    box-shadow: 0 3px 15px rgba(0, 170, 220, 0.12);
 }
 
 .chat-header h2 {
@@ -178,8 +226,16 @@ body {
     display: flex;
     flex-direction: column;
     gap: 14px;
-    padding: 16px;
+    padding: 20px;
     overflow-y: auto;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(35, 100, 140, 0.12),
+            transparent 45%
+        ),
+        #101b27;
 }
 
 .message {
@@ -191,14 +247,22 @@ body {
     overflow-wrap: anywhere;
 }
 
+/* Mensajes del usuario */
 .user-message {
     align-self: flex-end;
-    background-color: var(--primary);
+    background: linear-gradient(135deg, #12658b, #174c70);
+    border: 1px solid #258db5;
+    border-radius: 12px 12px 2px 12px;
+    box-shadow: 0 3px 12px rgba(0, 150, 220, 0.12);
 }
 
+/* Mensajes de Dante */
 .dante-message {
     align-self: flex-start;
-    background-color: var(--surface-light);
+    background: linear-gradient(135deg, #263746, #1c2b38);
+    border: 1px solid #40566a;
+    border-left: 3px solid #c62828;
+    border-radius: 12px 12px 12px 2px;
 }
 
 .typing {
@@ -217,38 +281,43 @@ body {
 
 .chat-form {
     display: flex;
-    gap: 8px;
-    padding: 12px;
-    background-color: #202020;
-    border-top: 1px solid var(--border);
+    gap: 10px;
+    padding: 14px;
+    background: linear-gradient(135deg, #172b3b, #101c29);
+    border-top: 1px solid #287b9b;
 }
 
 .chat-form input {
     width: 100%;
     min-width: 0;
-    padding: 12px;
-    background-color: var(--background);
+    padding: 13px;
+    background-color: #0c1620;
     color: var(--text);
-    border: 1px solid var(--border);
+    border: 1px solid #344c60;
     border-radius: 6px;
     outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .chat-form input:focus {
-    border-color: var(--primary);
+    border-color: #36B9D8;
+    box-shadow: 0 0 10px rgba(54, 185, 216, 0.2);
 }
 
 .chat-form button {
-    padding: 12px 16px;
-    background-color: var(--primary);
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #167da5, #105477);
     color: white;
-    border: none;
+    border: 1px solid #36B9D8;
     border-radius: 6px;
+    font-weight: bold;
     cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
 }
 
 .chat-form button:hover {
-    background-color: var(--primary-hover);
+    background: linear-gradient(135deg, #209bc5, #16749b);
+    transform: translateY(-2px);
 }
 
 /* ==============================
@@ -257,18 +326,35 @@ body {
 
 .about {
     max-width: 750px;
-    margin: 30px auto;
+    margin: 50px auto;
+    padding: 30px;
+
     line-height: 1.8;
+
+    background: linear-gradient(
+        135deg,
+        #172b3b,
+        #101c29
+    );
+
+    border: 1px solid #287b9b;
+    border-left: 3px solid #c62828;
+    border-radius: 10px;
+
+    box-shadow: 0 0 20px rgba(54, 185, 216, 0.08);
 }
 
 .about h1 {
-    margin-bottom: 20px;
-    color: var(--primary);
+    margin-bottom: 25px;
+    color: #36B9D8;
+    font-size: 1.8rem;
+    text-shadow: 0 0 12px rgba(54, 185, 216, 0.2);
 }
 
 .about p {
-    margin-bottom: 15px;
-    color: var(--text-muted);
+    margin-bottom: 18px;
+    color: #a9bdcc;
+    line-height: 1.9;
 }
 
 /* ==============================
@@ -278,9 +364,15 @@ body {
 .footer {
     padding: 20px;
     text-align: center;
-    color: var(--text-muted);
-    background-color: #151515;
-    border-top: 1px solid var(--border);
+    color: #8fa9ba;
+
+    background: linear-gradient(
+        135deg,
+        #172b3b,
+        #101820
+    );
+
+    border-top: 1px solid #287b9b;
     font-size: 0.85rem;
 }
 
@@ -336,4 +428,42 @@ body {
         height: 78vh;
     }
 
+}
+/* PERFIL DE DANTE */
+
+.dante-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.dante-avatar {
+    width: 65px;
+    height: 65px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #36B9D8;
+    box-shadow: 0 0 12px rgba(54, 185, 216, 0.35);
+}
+
+.dante-info h2 {
+    margin: 0;
+}
+
+.dante-info p {
+    margin: 4px 0 0;
+}
+
+/* BOTÓN NUEVA CONVERSACIÓN */
+
+#new-chat {
+    background: linear-gradient(135deg, #263f52, #172b3b);
+    border: 1px solid #36B9D8;
+    color: #eafaff;
+    font-size: 0.9rem;
+}
+
+#new-chat:hover {
+    background: linear-gradient(135deg, #167da5, #105477);
+    box-shadow: 0 0 12px rgba(54, 185, 216, 0.25);
 }

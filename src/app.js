@@ -1,10 +1,10 @@
-
 // ===================================
 // 1. CONTENEDOR PRINCIPAL
 // ===================================
 import {
     addMessage,
-    getMessages
+    getMessages,
+    clearMessages
 } from "./chat.js";
 
 const app = document.querySelector("#app");
@@ -40,8 +40,24 @@ function renderChat() {
         <section class="chat">
 
             <div class="chat-header">
-                <h2>Dante</h2>
-                <p>Devil May Cry 5</p>
+
+                <div class="dante-profile">
+                    <img
+                        src="./img/avatar.jpg"
+                        alt="Dante"
+                        class="dante-avatar"
+                    >
+
+                    <div class="dante-info">
+                        <h2>Dante</h2>
+                        <p>Devil May Cry 5</p>
+                    </div>
+                </div>
+
+                <button type="button" id="new-chat" class="button">
+                    Nueva conversación
+                </button>
+
             </div>
 
             <div class="messages" id="messages"></div>
@@ -70,6 +86,20 @@ function renderChat() {
     const messagesContainer = document.querySelector("#messages");
     const chatForm = document.querySelector("#chat-form");
     const messageInput = document.querySelector("#message-input");
+    const typing = document.querySelector("#typing");
+
+    const newChatButton = document.querySelector("#new-chat");
+
+    newChatButton.addEventListener("click", () => {
+    const confirmClear = confirm(
+        "¿Quieres comenzar una nueva conversación? Se borrará el historial actual."
+    );
+
+    if (!confirmClear) return;
+
+    clearMessages();
+    renderChat();
+    });
 
     // Mostrar un mensaje en pantalla.
     function displayMessage(message) {
@@ -101,32 +131,71 @@ function renderChat() {
 
     getMessages().forEach(displayMessage);
 
-    // Enviar mensajes.
-    chatForm.addEventListener("submit", (event) => {
-        event.preventDefault();
+// Enviar mensajes a Gemini.
+chatForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-        const content = messageInput.value.trim();
+    const content = messageInput.value.trim();
 
-        if (!content) return;
+    if (!content) return;
 
-        const userMessage = addMessage("user", content);
+    // Guardar y mostrar el mensaje del usuario.
+    const userMessage = addMessage("user", content);
 
-        displayMessage(userMessage);
+    displayMessage(userMessage);
 
-        messageInput.value = "";
+    // Limpiar el campo de texto.
+    messageInput.value = "";
 
-        // Respuesta temporal de Dante.
-        setTimeout(() => {
-            const danteMessage = addMessage(
-                "dante",
-                "¡Ja! Interesante. Cuéntame más."
-            );
+    // Mostrar indicador de escritura.
+    typing.classList.remove("hidden");
 
-            displayMessage(danteMessage);
-        }, 700);
-    });
-}
+    // Evitar nuevos envíos mientras esperamos.
+    messageInput.disabled = true;
 
+    try {
+        // Enviar el mensaje a nuestra función de Vercel.
+        const response = await fetch("/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                history: getMessages().slice(-30)
+            })
+        });
+
+        const data = await response.json();
+
+        // Comprobar si hubo un error.
+        if (!response.ok) {
+            throw new Error(data.error || "Error al comunicarse con Dante.");
+        }
+
+        // Guardar y mostrar la respuesta de Dante.
+        const danteMessage = addMessage("dante", data.reply);
+
+        displayMessage(danteMessage);
+
+    } catch (error) {
+        console.error("Error en el chat:", error);
+
+        const errorMessage = addMessage(
+            "dante",
+            "¡Rayos! Parece que tengo problemas con la conexión. Inténtalo nuevamente."
+        );
+
+        displayMessage(errorMessage);
+
+    } finally {
+        // Ocultar indicador y habilitar el campo.
+        typing.classList.add("hidden");
+        messageInput.disabled = false;
+        messageInput.focus();
+    }
+});
+
+} // Cierre de renderChat()
 // ===================================
 // 4. VISTA ABOUT
 // ===================================
