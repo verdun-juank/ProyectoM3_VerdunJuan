@@ -10,7 +10,7 @@ El proyecto está desarrollado como una Single Page Application (SPA), con una i
 
 En esta aplicación, Dante puede mantener conversaciones en español, responder preguntas e interactuar con el usuario manteniendo su personalidad característica.
 
-La verdad me sorprendio este proyecto integrador justo venia con ganas de hacer una pagina para uno de mis personajes favoritos me encanta la saga y en las capturas hago algunas preguntas sobre personaje y me sorpende su respuesta ya que tony redgrave era un alias que usaba antes y es correcto la verdad me encanto hacer este proyecto
+La verdad me sorprendio este proyecto integrador justo venia con ganas de hacer una pagina para uno de mis personajes favoritos, me encanta la saga y en las capturas hago algunas preguntas sobre el personaje y me sorpende su respuesta ya que tony redgrave era un alias que dante usaba antes y la infromacion es correcta la verdad me encanto hacer este proyecto
 
 
 
@@ -126,10 +126,11 @@ npm test
 ### Chat funcionando
 
 ![Conversación con Dante](docs/img3.png)
+![Conversación con Dante en vercel](docs/img7.png)
 
 ### Evolución del diseño
 
-Cambie el diseño anterior por que me base en la pagina de un mod de devil may cry 3 crimson o intente hacer algo mas o menos parecido pero no me convecio y como elegi al dante del 5 me base mas en el diseño del menu del juego
+Cambie el diseño anterior por que me base en la pagina de un mod de devil may cry 3 crimson o intente hacer algo mas o menos parecido pero no me convecio y como elegi al dante del 5 me base mas en el diseño del menu del juego y en algunos colores rojos de dante y quedo un mejor diseño
 por si estas interesado en la pagina o el mod https://dmc3crimson.github.io/
 
 **Diseño anterior**
