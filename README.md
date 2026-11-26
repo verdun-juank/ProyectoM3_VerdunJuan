@@ -144,7 +144,7 @@ por si estas interesado en la pagina o el mod https://dmc3crimson.github.io/
 
 ## Aplicación desplegada
 
-URL pública: **PENDIENTE DE DESPLIEGUE**
+URL pública: (https://dante-chat.vercel.app/)
 
 ## Uso de inteligencia artificial
 
